@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4e9">
+  <meta name="description" content="聯絡烏龜飼料行，查看展示用聯絡資訊、常見問題與前端表單驗證。">
+  <title>聯絡我們｜烏龜飼料行</title>
+  <link rel="icon" href="images/logo/turtle-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/cart-storage.js" defer></script>
+  <script src="js/cart-badge.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="烏龜飼料行首頁">
+        <img class="brand-mark" src="images/logo/turtle-mark.svg" alt="">
+        <span class="brand-copy"><strong>烏龜飼料行</strong><small>GOOD FOOD, SLOW LIFE</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="開啟導覽選單">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="主要導覽">
+        <a href="index.html">首頁</a>
+        <a href="products.html">商品總覽</a>
+        <a href="care-guide.html">飼養知識</a>
+        <a href="budget-tool.html">預算配對</a>
+        <a href="about.html">品牌故事</a>
+        <a href="contact.html" aria-current="page">聯絡我們</a>
+        <a class="cart-link" href="cart.html" aria-label="購物車">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+          <span>購物車</span><span class="cart-count" data-cart-count aria-live="polite">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="contact-page">
+    <section class="contact-hero" aria-labelledby="contact-title">
+      <div class="container contact-hero-inner">
+        <nav class="breadcrumbs" aria-label="麵包屑導覽"><a href="index.html">首頁</a><span aria-hidden="true">/</span><span aria-current="page">聯絡我們</span></nav>
+        <div class="contact-hero-copy">
+          <p class="eyebrow"><span></span>WE ARE HERE TO HELP</p>
+          <h1 id="contact-title">有任何問題嗎？<br>我們很樂意為你解答！</h1>
+          <p>無論是飼料挑選、商品使用，還是烏龜照護問題，都歡迎與我們聯繫。</p>
+        </div>
+        <img src="images/about/brand-garden.svg" alt="龜龜在綠意與水池旁自在休息的示意插畫">
+      </div>
+    </section>
+
+    <section class="contact-info-section" aria-labelledby="contact-info-title">
+      <div class="container">
+        <div class="contact-section-heading reveal">
+          <p class="eyebrow"><span></span>CONTACT DETAILS</p>
+          <h2 id="contact-info-title">聯絡資訊</h2>
+          <p>以下資訊為網站展示用途，並非正式營業聯絡資料。</p>
+        </div>
+        <div class="contact-info-grid">
+          <article class="contact-info-card reveal">
+            <span class="contact-info-icon" aria-hidden="true">龜</span>
+            <h3>品牌名稱</h3>
+            <p>烏龜飼料行</p>
+          </article>
+          <article class="contact-info-card reveal">
+            <span class="contact-info-icon contact-icon-gold" aria-hidden="true">@</span>
+            <h3>電子郵件（示意）</h3>
+            <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+          </article>
+          <article class="contact-info-card reveal">
+            <span class="contact-info-icon contact-icon-sage" aria-hidden="true">電</span>
+            <h3>聯絡電話（示意）</h3>
+            <p>02-0000-0000</p>
+          </article>
+          <article class="contact-info-card reveal">
+            <span class="contact-info-icon contact-icon-clay" aria-hidden="true">時</span>
+            <h3>營業時間（示意）</h3>
+            <p>週一至週五 09:00–18:00</p>
+          </article>
+          <article class="contact-info-card reveal">
+            <span class="contact-info-icon" aria-hidden="true">址</span>
+            <h3>聯絡地址</h3>
+            <p>示意地址，正式營運前待確認</p>
+          </article>
+        </div>
+        <p class="contact-disclaimer">本網站為網站展示專案，聯絡資訊為示意資料。</p>
+      </div>
+    </section>
+
+    <section class="contact-form-section" aria-labelledby="contact-form-title">
+      <div class="container contact-form-layout">
+        <div class="contact-form-intro">
+          <p class="eyebrow"><span></span>SEND A NOTE</p>
+          <h2 id="contact-form-title">告訴我們<br>你想了解的事</h2>
+          <p>這是前端展示用表單。送出後只會驗證欄位並顯示提示，不會寄送或儲存你的個人資料。</p>
+          <div class="contact-form-art"><img src="images/turtles/water-turtle.svg" alt="水龜在植物旁活動的插畫"></div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="contact-form-grid">
+            <div class="form-field">
+              <label for="contact-name">姓名 <span aria-hidden="true">*</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="50" required aria-describedby="name-error">
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">電子郵件 <span aria-hidden="true">*</span></label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error">
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="contact-subject">聯絡主旨 <span aria-hidden="true">*</span></label>
+              <input id="contact-subject" name="subject" type="text" maxlength="100" required aria-describedby="subject-hint subject-error">
+              <small id="subject-hint">最多 100 字。</small>
+              <p class="field-error" id="subject-error" hidden></p>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="contact-type">問題類型 <span aria-hidden="true">*</span></label>
+              <select id="contact-type" name="type" required aria-describedby="type-error">
+                <option value="">請選擇問題類型</option>
+                <option value="product">商品相關問題</option>
+                <option value="food-selection">飼料挑選建議</option>
+                <option value="cart-order">訂單與購物車問題</option>
+                <option value="turtle-care">烏龜飼養問題</option>
+                <option value="other">其他問題</option>
+              </select>
+              <p class="field-error" id="type-error" hidden></p>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="contact-message">訊息內容 <span aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" rows="6" minlength="10" maxlength="1000" required aria-describedby="message-hint message-error"></textarea>
+              <div class="message-meta"><small id="message-hint">請輸入 10 至 1,000 字。</small><small id="message-count" aria-live="polite">0 / 1,000</small></div>
+              <p class="field-error" id="message-error" hidden></p>
+            </div>
+            <div class="form-field form-field-full privacy-field">
+              <input id="contact-privacy" name="privacy" type="checkbox" required aria-describedby="privacy-copy privacy-error">
+              <div>
+                <label for="contact-privacy">我已閱讀並同意此展示表單的隱私權告知。</label>
+                <small id="privacy-copy">資料僅用於本頁即時驗證，不會送至伺服器、寄送電子郵件或寫入 localStorage。</small>
+                <p class="field-error" id="privacy-error" hidden></p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form-actions">
+            <button class="button button-primary" id="contact-submit" type="submit">驗證並送出表單</button>
+            <button class="button button-outline" id="contact-reset" type="button">清除表單</button>
+          </div>
+          <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+          <p class="contact-form-success" id="contact-form-success" role="status" aria-live="polite" hidden>表單驗證完成！目前為展示版本，訊息尚未實際寄出，感謝你的聯繫。</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-faq-section" aria-labelledby="contact-faq-title">
+      <div class="container contact-faq-layout">
+        <div class="contact-section-heading reveal">
+          <p class="eyebrow"><span></span>GOOD TO KNOW</p>
+          <h2 id="contact-faq-title">常見問題</h2>
+          <p>先看看大家常詢問的內容，也可以前往飼養知識頁閱讀更多。</p>
+          <a class="text-link" href="care-guide.html">前往飼養知識 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="contact-faq-list" id="contact-faq-list">
+          <article class="contact-faq-item">
+            <h3><button class="contact-faq-question" id="contact-question-1" type="button" aria-expanded="false" aria-controls="contact-answer-1">如何挑選適合烏龜的飼料？<span aria-hidden="true">＋</span></button></h3>
+            <div class="contact-faq-answer" id="contact-answer-1" role="region" aria-labelledby="contact-question-1" hidden><p>先確認烏龜的物種與成長階段，再核對包裝標示、成分、顆粒尺寸與保存期限。不同物種和個體需求可能不同，請參考物種專屬照護資料，必要時詢問爬蟲獸醫。</p></div>
+          </article>
+          <article class="contact-faq-item">
+            <h3><button class="contact-faq-question" id="contact-question-2" type="button" aria-expanded="false" aria-controls="contact-answer-2">幼龜與成龜的飼料有什麼不同？<span aria-hidden="true">＋</span></button></h3>
+            <div class="contact-faq-answer" id="contact-answer-2" role="region" aria-labelledby="contact-question-2" hidden><p>產品可能依成長階段設計不同配方、顆粒尺寸或營養標示，但不能只按年齡推定適用性。請以物種照護資料及商品標示為準。</p></div>
+          </article>
+          <article class="contact-faq-item">
+            <h3><button class="contact-faq-question" id="contact-question-3" type="button" aria-expanded="false" aria-controls="contact-answer-3">可以將不同品牌的飼料混合餵食嗎？<span aria-hidden="true">＋</span></button></h3>
+            <div class="contact-faq-answer" id="contact-answer-3" role="region" aria-labelledby="contact-question-3" hidden><p>是否適合混合，需看產品成分、適用物種及整體飲食安排。避免突然更換或把混合比例視為通用建議；有疑問時請先諮詢熟悉爬蟲類的獸醫。</p></div>
+          </article>
+          <article class="contact-faq-item">
+            <h3><button class="contact-faq-question" id="contact-question-4" type="button" aria-expanded="false" aria-controls="contact-answer-4">購物車商品會保存多久？<span aria-hidden="true">＋</span></button></h3>
+            <div class="contact-faq-answer" id="contact-answer-4" role="region" aria-labelledby="contact-question-4" hidden><p>購物車目前保存在同一瀏覽器的 localStorage，通常會保留至使用者清除網站資料；更換瀏覽器或裝置時不會自動同步。瀏覽器的隱私設定也可能影響保存。</p></div>
+          </article>
+          <article class="contact-faq-item">
+            <h3><button class="contact-faq-question" id="contact-question-5" type="button" aria-expanded="false" aria-controls="contact-answer-5">網站目前是否提供線上付款？<span aria-hidden="true">＋</span></button></h3>
+            <div class="contact-faq-answer" id="contact-answer-5" role="region" aria-labelledby="contact-question-5" hidden><p>目前沒有線上付款、物流或訂單系統。商品價格與內容為展示資料，請勿將網站操作視為實際下單或付款。</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-cta" aria-labelledby="contact-cta-title">
+      <div class="container contact-cta-inner">
+        <div>
+          <p class="eyebrow eyebrow-light"><span></span>TAKE A GENTLE NEXT STEP</p>
+          <h2 id="contact-cta-title">讓愛龜的生活更加健康美好</h2>
+          <p>從了解商品與照護知識開始，慢慢找到適合的日常方式。</p>
+        </div>
+        <div class="contact-cta-actions">
+          <a class="button button-light" href="products.html">前往商品總覽 <span aria-hidden="true">→</span></a>
+          <a class="button button-cta-outline" href="care-guide.html">查看飼養知識 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="烏龜飼料行首頁"><img class="brand-mark" src="images/logo/turtle-mark.svg" alt=""><span class="brand-copy"><strong>烏龜飼料行</strong><small>GOOD FOOD, SLOW LIFE</small></span></a>
+        <p>用心挑選每一口，陪伴龜龜健康成長。<br>與你一起，把日常照顧得更好。</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾快速連結"><strong>快速連結</strong><a href="index.html">首頁</a><a href="products.html">商品總覽</a><a href="care-guide.html">飼養知識</a><a href="budget-tool.html">預算配對</a><a href="about.html">品牌故事</a><a href="contact.html" aria-current="page">聯絡我們</a><a href="cart.html">購物車</a></nav>
+      <div class="footer-links footer-contact"><strong>聯絡我們</strong><span>電子郵件：hello@example.com（示意）</span><span>聯絡電話：02-0000-0000（示意）</span><strong class="social-heading">社群平台</strong><div class="social-links"><a href="#future-pages" aria-label="Instagram 社群連結預留">Instagram</a><a href="#future-pages" aria-label="Facebook 社群連結預留">Facebook</a></div></div>
+      <a class="back-top" href="#top" aria-label="回到頁面頂端">↑<span>BACK<br>TO TOP</span></a>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="current-year">2026</span> 烏龜飼料行｜網站展示專案</p><p id="future-pages">本網站為網站展示專案，聯絡資訊為示意資料；表單訊息不會實際寄送。</p></div>
+  </footer>
+</body>
+</html>

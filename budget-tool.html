@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4e9">
+  <meta name="description" content="輸入預算與需求，使用烏龜飼料行示意商品資料尋找預算內的商品組合。">
+  <title>預算配對｜烏龜飼料行</title>
+  <link rel="icon" href="images/logo/turtle-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/budget-tool.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/products-data.js" defer></script>
+  <script src="js/cart-storage.js" defer></script>
+  <script src="js/cart-badge.js" defer></script>
+  <script src="js/budget-tool.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="烏龜飼料行首頁">
+        <img class="brand-mark" src="images/logo/turtle-mark.svg" alt="">
+        <span class="brand-copy"><strong>烏龜飼料行</strong><small>GOOD FOOD, SLOW LIFE</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="開啟導覽選單">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="主要導覽">
+        <a href="index.html">首頁</a>
+        <a href="products.html">商品總覽</a>
+        <a href="care-guide.html">飼養知識</a>
+        <a href="budget-tool.html" aria-current="page">預算配對</a>
+        <a href="about.html">品牌故事</a>
+        <a href="contact.html">聯絡我們</a>
+        <a class="cart-link" href="cart.html" aria-label="購物車">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+          <span>購物車</span><span class="cart-count" data-cart-count aria-live="polite">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="budget-page">
+    <section class="budget-hero" aria-labelledby="budget-title">
+      <div class="container budget-hero-inner">
+        <nav class="breadcrumbs" aria-label="麵包屑導覽"><a href="index.html">首頁</a><span aria-hidden="true">/</span><span aria-current="page">預算配對</span></nav>
+        <div class="budget-hero-copy">
+          <p class="eyebrow"><span></span>A THOUGHTFUL MATCH</p>
+          <h1 id="budget-title">找到適合愛龜的<br>營養組合</h1>
+          <p>輸入你的預算，讓我們依現有商品資料尋找預算內的商品搭配。</p>
+        </div>
+        <img src="images/banner/turtle-pond.svg" alt="龜龜與池畔植物的自然風格示意插畫">
+      </div>
+    </section>
+
+    <section class="budget-section">
+      <div class="container">
+        <div class="budget-form-panel">
+          <div class="budget-panel-heading">
+            <p class="eyebrow"><span></span>YOUR PREFERENCES</p>
+            <h2>告訴我們你的預算與需求</h2>
+            <p>配對結果僅為商品資料示意，不等同於個別龜龜的飲食或獸醫建議。</p>
+          </div>
+          <form id="budget-form" novalidate>
+            <div class="budget-field budget-field-full">
+              <label for="budget-amount">可用預算（新臺幣）</label>
+              <div class="budget-input-wrap"><span aria-hidden="true">NT$</span><input id="budget-amount" name="budget" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="輸入 1 至 100,000" aria-describedby="budget-limit budget-error" required></div>
+              <small id="budget-limit">金額須為 1 至 100,000 元的整數。</small>
+              <div class="budget-presets" role="group" aria-label="預設預算">
+                <button type="button" data-budget-preset="300">NT$ 300</button>
+                <button type="button" data-budget-preset="500">NT$ 500</button>
+                <button type="button" data-budget-preset="800">NT$ 800</button>
+                <button type="button" data-budget-preset="1000">NT$ 1,000</button>
+              </div>
+            </div>
+            <div class="budget-field">
+              <label for="turtle-type">烏龜類型</label>
+              <select id="turtle-type" name="turtleType" required>
+                <option value="">請選擇</option>
+                <option value="water">水龜</option>
+                <option value="semi-aquatic">半水棲龜</option>
+                <option value="land">陸龜</option>
+                <option value="unknown">尚未確定</option>
+              </select>
+            </div>
+            <div class="budget-field">
+              <label for="growth-stage">成長階段</label>
+              <select id="growth-stage" name="growthStage" required>
+                <option value="">請選擇</option>
+                <option value="juvenile">幼龜</option>
+                <option value="adult">成龜</option>
+                <option value="unknown">尚未確定</option>
+              </select>
+            </div>
+            <div class="budget-field budget-field-full">
+              <label for="product-need">商品需求</label>
+              <select id="product-need" name="need" required>
+                <option value="">請選擇</option>
+                <option value="juvenile-growth">幼龜成長需求</option>
+                <option value="adult-daily">成龜日常營養</option>
+                <option value="plant-based">植物性飲食需求</option>
+                <option value="supplement">綜合營養補充</option>
+                <option value="any">沒有特定需求</option>
+              </select>
+              <small>需求選項會依商品資料中的分類及成長階段篩選。</small>
+            </div>
+            <p class="budget-species-note">目前商品資料尚未標示適用龜種，因此類型選擇不會被當作相容性保證；結果會依成長階段與商品需求分類篩選。請核對正式商品標示及物種專屬照護資料。</p>
+            <p class="budget-error" id="budget-error" role="alert" aria-live="assertive"></p>
+            <button class="button button-primary budget-submit" type="submit">開始預算配對 <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+
+        <section class="budget-results" id="budget-results" aria-labelledby="results-title" aria-live="polite" hidden>
+          <div class="budget-results-heading">
+            <div><p class="eyebrow"><span></span>YOUR MATCH</p><h2 id="results-title">預算配對結果</h2></div>
+            <button class="button button-outline" id="restart-matching" type="button">重新配對</button>
+          </div>
+          <p class="budget-result-note" id="budget-result-note"></p>
+          <p class="budget-result-message" id="budget-result-message" role="status" aria-live="polite"></p>
+          <div class="budget-product-list" id="budget-product-list"></div>
+          <div class="budget-total-card" id="budget-total-card">
+            <dl>
+              <div><dt>商品總件數</dt><dd id="budget-total-quantity" aria-live="polite">0 件</dd></div>
+              <div><dt>組合總金額</dt><dd id="budget-total-price" aria-live="polite">NT$ 0</dd></div>
+              <div><dt>剩餘預算</dt><dd id="budget-remaining" aria-live="polite">NT$ 0</dd></div>
+            </dl>
+            <div class="budget-result-actions">
+              <button class="button button-primary" id="add-match-to-cart" type="button">加入購物車</button>
+              <a class="button button-light" id="go-to-cart" href="cart.html" hidden>前往購物車</a>
+            </div>
+          </div>
+          <section class="budget-no-match" id="budget-no-match" hidden aria-labelledby="no-match-title">
+            <h3 id="no-match-title">目前沒有找到符合條件的商品組合。</h3>
+            <p>可以提高預算、修改商品需求，或確認商品資料中是否有符合的分類。</p>
+            <button class="button button-outline" id="adjust-budget" type="button">調整預算與需求</button>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="烏龜飼料行首頁"><img class="brand-mark" src="images/logo/turtle-mark.svg" alt=""><span class="brand-copy"><strong>烏龜飼料行</strong><small>GOOD FOOD, SLOW LIFE</small></span></a>
+        <p>用心挑選每一口，陪伴龜龜健康成長。<br>與你一起，把日常照顧得更好。</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾快速連結"><strong>快速連結</strong><a href="index.html">首頁</a><a href="products.html">商品總覽</a><a href="care-guide.html">飼養知識</a><a href="budget-tool.html">預算配對</a><a href="about.html">品牌故事</a><a href="contact.html">聯絡我們</a><a href="cart.html">購物車</a></nav>
+      <div class="footer-links footer-contact"><strong>聯絡我們</strong><span>電子郵件：hello@example.com（示意）</span><span>聯絡電話：02-0000-0000（示意）</span><strong class="social-heading">社群平台</strong><div class="social-links"><a href="index.html#future-pages" aria-label="Instagram 社群連結預留">Instagram</a><a href="index.html#future-pages" aria-label="Facebook 社群連結預留">Facebook</a></div></div>
+      <a class="back-top" href="#top" aria-label="回到頁面頂端">↑<span>BACK<br>TO TOP</span></a>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="current-year">2026</span> 烏龜飼料行｜商品與價格為示意</p><p>本網站為展示專案，聯絡資訊為示意資料；配對結果僅供選購參考。</p></div>
+  </footer>
+</body>
+</html>

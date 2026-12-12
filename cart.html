@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4e9">
+  <meta name="description" content="查看烏龜飼料行購物車商品、調整數量並確認商品金額。">
+  <title>我的購物車｜烏龜飼料行</title>
+  <link rel="icon" href="images/logo/turtle-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/products-data.js" defer></script>
+  <script src="js/cart-storage.js" defer></script>
+  <script src="js/cart-badge.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="烏龜飼料行首頁">
+        <img class="brand-mark" src="images/logo/turtle-mark.svg" alt="">
+        <span class="brand-copy"><strong>烏龜飼料行</strong><small>GOOD FOOD, SLOW LIFE</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="開啟導覽選單">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="主要導覽">
+        <a href="index.html">首頁</a>
+        <a href="products.html">商品總覽</a>
+        <a href="care-guide.html">飼養知識</a>
+        <a href="budget-tool.html">預算配對</a>
+        <a href="about.html">品牌故事</a>
+        <a href="contact.html">聯絡我們</a>
+        <a class="cart-link" href="cart.html" aria-current="page" aria-label="購物車">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+          <span>購物車</span><span class="cart-count" data-cart-count aria-live="polite">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="cart-page">
+    <section class="cart-hero" aria-labelledby="cart-title">
+      <div class="container cart-hero-inner">
+        <nav class="breadcrumbs" aria-label="麵包屑導覽"><a href="index.html">首頁</a><span aria-hidden="true">/</span><span aria-current="page">購物車</span></nav>
+        <div class="cart-hero-copy">
+          <p class="eyebrow"><span></span>YOUR THOUGHTFUL PICKS</p>
+          <h1 id="cart-title">我的購物車</h1>
+          <p>看看為愛龜準備了哪些營養好物。</p>
+        </div>
+        <img src="images/banner/turtle-pond.svg" alt="龜龜在自然池畔休息的示意插畫">
+      </div>
+    </section>
+
+    <section class="cart-section">
+      <div class="container">
+        <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
+        <div class="cart-error" id="cart-error" role="alert" hidden>
+          <p id="cart-error-message"></p>
+          <button class="button button-outline" id="reset-cart-data" type="button">重設無法讀取的購物車資料</button>
+        </div>
+
+        <section class="cart-empty" id="cart-empty" hidden aria-labelledby="cart-empty-title">
+          <img src="images/about/brand-garden.svg" alt="龜龜在池塘旁自在休息的插畫">
+          <h2 id="cart-empty-title">目前購物車還沒有商品喔！</h2>
+          <p>快去挑選適合愛龜的營養好物吧！</p>
+          <div class="cart-empty-history" role="group" aria-label="購物車操作歷史">
+            <button class="button button-outline" id="undo-empty-cart" type="button" disabled>復原上一步</button>
+            <button class="button button-outline" id="redo-empty-cart" type="button" disabled>重做上一步</button>
+          </div>
+          <a class="button button-primary" id="empty-continue-shopping" href="products.html">前往商品總覽 <span aria-hidden="true">→</span></a>
+        </section>
+
+        <div class="cart-layout" id="cart-layout" hidden>
+          <section class="cart-list-panel" aria-labelledby="cart-list-title">
+            <div class="cart-panel-heading">
+              <div><p class="eyebrow"><span></span>YOUR CART</p><h2 id="cart-list-title">已選商品</h2></div>
+              <a class="text-link" id="continue-shopping" href="products.html">繼續購物 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="cart-history" role="group" aria-label="購物車操作歷史">
+              <button class="button button-outline" id="undo-cart" type="button" disabled>復原上一步</button>
+              <button class="button button-outline" id="redo-cart" type="button" disabled>重做上一步</button>
+              <button class="cart-clear-button" id="clear-cart" type="button">清空購物車</button>
+            </div>
+            <div class="cart-items" id="cart-items" aria-live="polite" aria-relevant="additions removals text"></div>
+          </section>
+
+          <aside class="cart-summary" aria-labelledby="summary-title">
+            <p class="eyebrow"><span></span>ORDER SUMMARY</p>
+            <h2 id="summary-title">金額摘要</h2>
+            <dl>
+              <div><dt>商品總件數</dt><dd id="cart-total-quantity" aria-live="polite">0 件</dd></div>
+              <div><dt>商品金額</dt><dd id="cart-subtotal" aria-live="polite">NT$ 0</dd></div>
+              <div><dt>運費</dt><dd>結帳時確認</dd></div>
+              <div><dt>折扣</dt><dd>未設定折扣規則</dd></div>
+            </dl>
+            <div class="cart-grand-total"><span>商品小計</span><strong id="cart-grand-total" aria-live="polite">NT$ 0</strong></div>
+            <p class="cart-summary-note">本階段僅計算示意商品金額，未包含運費、折扣或付款資訊。</p>
+            <a class="button button-primary summary-continue" href="products.html">繼續挑選商品 <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="烏龜飼料行首頁"><img class="brand-mark" src="images/logo/turtle-mark.svg" alt=""><span class="brand-copy"><strong>烏龜飼料行</strong><small>GOOD FOOD, SLOW LIFE</small></span></a>
+        <p>用心挑選每一口，陪伴龜龜健康成長。<br>與你一起，把日常照顧得更好。</p>
+      </div>
+      <nav class="footer-links" aria-label="頁尾快速連結"><strong>快速連結</strong><a href="index.html">首頁</a><a href="products.html">商品總覽</a><a href="care-guide.html">飼養知識</a><a href="budget-tool.html">預算配對</a><a href="about.html">品牌故事</a><a href="contact.html">聯絡我們</a><a href="cart.html">購物車</a></nav>
+      <div class="footer-links footer-contact"><strong>聯絡我們</strong><span>電子郵件：hello@example.com（示意）</span><span>聯絡電話：02-0000-0000（示意）</span><strong class="social-heading">社群平台</strong><div class="social-links"><a href="index.html#future-pages" aria-label="Instagram 社群連結預留">Instagram</a><a href="index.html#future-pages" aria-label="Facebook 社群連結預留">Facebook</a></div></div>
+      <a class="back-top" href="#top" aria-label="回到頁面頂端">↑<span>BACK<br>TO TOP</span></a>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="current-year">2026</span> 烏龜飼料行｜商品與價格為示意</p><p>本網站為展示專案，聯絡資訊為示意資料；未提供付款、物流或訂單服務。</p></div>
+  </footer>
+</body>
+</html>

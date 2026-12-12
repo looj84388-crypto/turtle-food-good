@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 430">
+  <rect width="420" height="430" rx="24" fill="#e2eadb"/><circle cx="211" cy="202" r="142" fill="#f4f0e2"/>
+  <path d="M151 79h118l18 42v223H133V121z" fill="#f7f3e7" stroke="#8fa17e" stroke-width="3"/><path d="M151 79h118l18 42H133z" fill="#789260"/>
+  <circle cx="210" cy="165" r="28" fill="#dce8d8" stroke="#56764e" stroke-width="2"/><path d="M186 167c0-14 10-24 24-24s24 10 24 24v8h-48z" fill="#4d714d"/><circle cx="236" cy="166" r="7" fill="#789260"/><circle cx="238" cy="164" r="1.5" fill="#193b2b"/>
+  <text x="210" y="229" fill="#28533d" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="3" text-anchor="middle">TURTLE FOOD</text><text x="210" y="265" fill="#193b2b" font-family="sans-serif" font-size="22" font-weight="700" text-anchor="middle">幼龜成長配方</text><text x="210" y="290" fill="#71806b" font-family="sans-serif" font-size="13" text-anchor="middle">GROWING DAILY RECIPE</text>
+  <path d="M163 320h94" stroke="#b8c5a5" stroke-width="2"/><text x="210" y="347" fill="#71806b" font-family="sans-serif" font-size="12" text-anchor="middle">包裝示意・非實際商品</text><g fill="#81966c"><circle cx="164" cy="377" r="4"/><circle cx="178" cy="377" r="4"/><circle cx="192" cy="377" r="4"/></g>
+</svg>
